@@ -137,7 +137,7 @@ ln -s Downloads/BEASTv{{ site.beast_version }}/bin/beauti beauti
 ln -s Downloads/BEASTv{{ site.beast_version }}/bin/beast beast
 ```
 
-# Running BEAST from a jar file (with GUI)
+## Running BEAST from a jar file (with GUI)
 
 Go to the /lib directory where you extracted the linux .tar.gz file:
 
@@ -148,7 +148,7 @@ java -jar beast.jar
 ```
 
 
-### Running BEAUti and BEAST from a jar file (without GUI)
+## Running BEAUti and BEAST from a jar file (without GUI)
 
 In that same /lib directory, provide command-line options for BEAST to run with:
 

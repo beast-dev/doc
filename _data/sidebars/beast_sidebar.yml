@@ -2,8 +2,8 @@
 
 entries:
 - title: Contents
-  product: 
-  version: 
+  product:
+  version:
   folders:
 
   - title:
@@ -264,6 +264,10 @@ entries:
 
     - title: Summarizing trees
       url: /summarizing_trees
+      output: web, pdf
+
+    - title: Command Line Options
+      url: /command_line
       output: web, pdf
 
     - title: XML Reference
