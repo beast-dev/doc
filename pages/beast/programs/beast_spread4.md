@@ -1,30 +1,29 @@
 ---
-title: SPREAD4
+title: SPREAD 4
 permalink: spread4.html
 sidebar: beast_sidebar
 tags: [programs]
 keywords: software, visualisation, spread4, beast
-last_updated: July 9, 2024
-summary: "SPREAD4"
+last_updated: Dec 23, 2024
+summary: "SPREAD 4"
 toc: true
 folder: beast/programs
 ---
 
-## SPREAD4
+## SPREAD 4
 
-SPREAD4 (Spatial Phylogenetic Reconstruction of Evolutionary Dynamics 4) is a major update to [SPREAD](spread) and [SpreaD3](spread3) and constitutes a package for analysis and visualisation of pathogen pylodynamic reconstructions.
+{% include note.html content="Unfortunately, our funding to support the hosting of SPREAD 4 on AWS has ended and we need to discontinue this service. The infrastructure is still available at [SPREAD 4 github](https://github.com/phylogeography/spread). 
+We refer to other SPREAD versions below." %}
 
-### Using SPREAD4
+## spread.gl
 
-SPREAD4 can be accessed directly here: [https://spreadviz.org/](https://spreadviz.org/)
+See [spread.gl](spreadgl)
 
-There is no need to install anything, and you only need either a Google account or an e-mail address (and an internet connection) to make use of SPREAD4, which runs entirely online. 
+## SPREAD 3
 
-SPREAD4 is compatible with popular browsers (Chrome, Firefox, Safari, Edge).
+See [SPREAD 3](spread3)
 
+## SPREAD 
 
-### Citing SPREAD4
+See [SPREAD](spread)
 
-Nahata, K. D., Bielejec, F., Monetta, J., Rambaut, A., Suchard, M. A., Baele, G., Lemey, P. SPREAD 4: online visualisation of pathogen phylogeographic reconstructions. Virus Evol., 2022, 8(2): veac088.
-
-{% include links.html %}

@@ -121,11 +121,11 @@ entries:
   - title: How-To Guides
     output: web, pdf
     folderitems:
-    - title: Construct a model in BEAUti
+    - title: Constructing a model in BEAUti
       url: /constructing_models
       output: web, pdf
 
-    - title: Create taxon sets
+    - title: Creating taxon sets
       url: /taxon_sets
       output: web, pdf
 
@@ -133,7 +133,7 @@ entries:
       url: /fixed_local_clocks
       output: web, pdf
 
-    - title: Use an empirical tree distribution
+    - title: Using an empirical tree distribution
       url: /empirical_trees
       output: web, pdf
 
@@ -145,7 +145,7 @@ entries:
       url: /tip_date_sampling
       output: web, pdf
 
-    - title: Analyse BEAST output
+    - title: Analysing BEAST output
       url: /analysing_beast_output
       output: web, pdf
 
@@ -170,6 +170,10 @@ entries:
 
     - title: Markov Jumps and Rewards Tutorial
       url: /markov_jumps_rewards
+      output: web, pdf
+
+    - title: Adjusted Bayes Factor Tutorial
+      url: /adjusted_bayes_factor
       output: web, pdf
 
     - title: Adaptive MCMC Tutorial
@@ -237,6 +241,14 @@ entries:
 
     - title: Phylogeographic Diffusion in Continuous Space, WNV
       url: /workshop_continuous_diffusion_wnv
+      output: web, pdf
+      
+    - title: Genomic epidemiology
+      url: /workshop_genomic_epidemiology
+      output: web, pdf
+
+    - title: Visualizing phylogenetic trees using FigTree
+      url: /workshop_figtree
       output: web, pdf
 
   - title: Reference
