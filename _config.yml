@@ -109,18 +109,25 @@ url: http://github.com/beast-dev
 gems:
   - jekyll-redirect-from
 
-beast_version: "10.5.0"
+beast_version: "10.6.0"
 beast_download_url: "https://github.com/beast-dev/beast-mcmc/releases"
 beast_source_url: "https://github.com/beast-dev/beast-mcmc"
-beast_mac_download_url: "https://github.com/beast-dev/beast-mcmc/releases/download/v10.5.0/BEAST.X.v10.5.0.dmg"
-beast_linux_download_url: "https://github.com/beast-dev/beast-mcmc/releases/download/v10.5.0/BEAST_X_v10.5.0.tgz"
-beast_windows_download_url: "https://github.com/beast-dev/beast-mcmc/releases/download/v10.5.0/BEAST.X.v10.5.0.zip"
+beast_mac_download_url: "https://github.com/beast-dev/beast-mcmc/releases/download/v10.6.0/BEAST_X_v10.6.0-arm64.dmg"
+beast_mac_universal_download_url: "https://github.com/beast-dev/beast-mcmc/releases/download/v10.6.0/BEAST_X_v10.6.0-no-jvm.dmg"
+beast_linux_download_url: "https://github.com/beast-dev/beast-mcmc/releases/download/v10.6.0/BEAST_X_v10.6.0.tgz"
+beast_windows_download_url: "https://github.com/beast-dev/beast-mcmc/releases/download/v10.6.0/BEAST_X_v10.6.0.zip"
 
 tracer_version: "1.7.2"
 tracer_url: "https://github.com/beast-dev/tracer/"
 
+treetracer_version: "0.96rc"
+treetracer_url: "https://github.com/beast-dev/treetracer/"
+
 figtree_version: "1.4.4"
 figtree_url: "https://github.com/rambaut/figtree/"
+
+peartree_version: "0.3.x"
+peartree_url: "https://github.com/artic-network/peartree/"
 
 beagle_version: "3.1.1"
 beagle_url: "https://github.com/beagle-dev/beagle-lib"

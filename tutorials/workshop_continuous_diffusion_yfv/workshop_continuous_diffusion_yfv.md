@@ -26,7 +26,7 @@ To undertake this tutorial, you will need to download three software packages in
 {% include figtree_callout.md %}
 
 <!-- {% include spread3_callout.md %} -->
-{% include spread4_callout.md %}
+{% include spreadgl_callout.md %}
 
 <div class="alert alert-success" role="alert"><i class="fa fa-download fa-lg"></i> All the files needed for this tutorial
 <a href="{{ root_url }}files/continuousTutorialFiles.zip"> can be downloaded from here</a>. 
@@ -236,7 +236,7 @@ In the `Layout` panel select the check-box `Align Tip Labels` to increase clarit
 
 ### Visualizing Bayesian phylogeographic reconstructions using SPREAD4
 
-SPREAD4, i.e. Spatial Phylogenetic Reconstruction of EvolutionAry Dynamics version 4, is a software to visualize the output from Bayesian phylogeographic analysis and constitutes a user-friendly application to analyze and visualize reconstructions resulting from Bayesian inference of sequence and trait evolutionary processes. SPREAD4 allows to visualise spatial reconstructions on custom maps and is run entirely online in browsers such as Firefox, Safari and Chrome. <!--A detailed tutorial for this particular step is available [here](https://rega.kuleuven.be/cev/ecv/software/SpreaD3_tutorial#sectionFourThree). -->
+SPREAD4, i.e. Spatial Phylogenetic Reconstruction of EvolutionAry Dynamics version 4, is a software to visualise the output from Bayesian phylogeographic analysis and constitutes a user-friendly application to analyze and visualise reconstructions resulting from Bayesian inference of sequence and trait evolutionary processes. SPREAD4 allows to visualise spatial reconstructions on custom maps and is run entirely online in browsers such as Firefox, Safari and Chrome. <!--A detailed tutorial for this particular step is available [here](https://rega.kuleuven.be/cev/ecv/software/SpreaD3_tutorial#sectionFourThree). -->
 
 Brief instructions can be found in the quick how-to summary below.
 Compare the animated version for both the homogeneous and RRW model: do you notice any difference?
@@ -265,9 +265,7 @@ Compare the animated version for both the homogeneous and RRW model: do you noti
 
 ### Run BEAST and monitor output using Tracer
 
-Once the BEAST XML file has been created, the analysis itself can be performed using BEAST.
-A common practice is to regularly monitor how much the analysis has progressed by loading the .log file(s) into Tracer and checking the ESS values of the (continuous) parameters.
-When running BEAST for a short amount of time, you will notice that - with the exception of very small examples - most ESS values remain far below the cut-off of 200 and will hence be colored in red in Tracer.
+Once the BEAST XML file has been created, the analysis itself can be performed using BEAST. A common practice is to regularly monitor how much the analysis has progressed by loading the .log file(s) into Tracer and checking the ESS values of the (continuous) parameters. When running BEAST for a short amount of time, you will notice that - with the exception of very small examples - most ESS values remain far below the cut-off of 200 and will hence be colored in red in Tracer.
 
 ### Analyse the output file for the longer runs
 
@@ -278,8 +276,15 @@ To get a good sense of what a completed analysis looks like in Tracer, load the 
 Construct a maximum clade credibility (MCC) tree in TreeAnnotator (check the required burn-in first) and load the result into FigTree.
 Set the time axis and play around with the node order, node labels and branch labels to obtain a visualisation that best showcases the important aspects of the MCC tree.
 
-### Run SPREAD 4
+### Visualising the MCC tree <!--and calculating Bayes factor support for rates--> using SpreadGL
 
+SpreadGL (Li et al. 2024), i.e. Spatial Phylogenetic Reconstruction of EvolutionAry Dynamics built on kepler.gl, is an online platform to visualise the output from Bayesian phylogeographic analyses and constitutes a user-friendly application to analyse and visualise reconstructions resulting from Bayesian inference of sequence and trait evolutionary processes. SpreadGL allows to visualise spatial reconstructions on custom maps and is run entirely online in browsers such as Firefox, Safari, and Chrome. To get started with SpreadGL,follow the instructions [here](https://beast.community/spreadgl.html).
+
+To visualise an MCC tree, load the MCC tree and respective sample dates in the `YFV_dates_spreadgl.txt` file. An example visualisation can be found below. Note that the visual aspects of the lines representing the branches and transitions can be modified. 
+
+{% include image.html file="YFV_screenshot_26_spreadgl2.png" prefix=root_url %}
+
+<!--NT: updating for spread.gl
 We will first summarise an MCC tree and then summarise the information in the entire tree distribution.
 
 * Select the `Continuous MCC tree` tab, load your MCC tree file
@@ -288,14 +293,18 @@ We will first summarise an MCC tree and then summarise the information in the en
 
 * Set the `most recent sampling date` to 2017-04-22, and click `Start analysis`
 
-{% include image.html file="YFV_screenshot_sprea4_1ed.png" prefix=root_url caption="" %}
+{% include image.html file="YFV_screenshot_24_spread4_1.png" prefix=root_url caption="" %}
 
-* There is an option to load a custom map of the United States in GeoJSON format. Such a map is provided amongst the data files --'Brazil_states.geojson'. However, a default map is provided to visualize the results. Click `Copy` and open the [link](https://view.spreadviz.org/?output=fffe6230-51af-4413-99fc-11d7fcbdcda7/5b009cff-3724-4bbe-bbe3-9efce6097056.json&maps=BR) in a new browser tab/window. 
-
+* There is an option to load a custom map of the United States in GeoJSON format. Such a map is provided amongst the data files --'Brazil_states.geojson'. However, a default map is provided to visualise the results. Click `Copy` and open the [link](https://view.spreadviz.org/?output=fffe6230-51af-4413-99fc-11d7fcbdcda7/5b009cff-3724-4bbe-bbe3-9efce6097056.json&maps=BR) in a new browser tab/window. 
 
 This visualises the MCC tree an the uncertainty for its node locations:
 
-{% include image.html file="YFV_screenshot_sprea4_2.png" prefix=root_url caption="" %}
+{% include image.html file="YFV_screenshot_24_spread4_2.png" prefix=root_url caption="" %}
+-->
+
+### Visualising and post hoc analyses using the R package "seraphim"
+
+The R package "seraphim" 2.0 (Dellicour et al. 2026), dedicated to the study of phylogenetically-informed movements, can be used to: (i) extract the spatio-temporal information embedded in the posterior and MCC trees obtain through continuous phylogeographic inference; (ii) generate custom mapping of the resulting dispersal history of viral lineages; (iii) estimate lineage dispersal statistics from continuous phylogeographic reconstructions, such as lineages diffusion coefficients and isolation-by-distance signals (Dellicour et al. 2024); and (iv) conduct landscape phylogeographic analyses, i.e. investigate the impact of environmental factors on the dispersal dynamics of viral lineages (e.g., Dellicour et al. 2025). The package, together with its installation instructions, dependencies, and a set of dedicated tutorials, is available on its GitHub repository: [https://github.com/sdellicour/seraphim](https://github.com/sdellicour/seraphim).
 
 ## Conclusion and Resources
 
@@ -303,14 +312,20 @@ This tutorial only scratches the surface of the analyses that are possible to un
 
 ## References
 
-* [Faria, N. R., M. U. G. Kraemer, S. C. Hill, J. Goes de Jesus,  R. S. Aguiar, F. C. M. Iani, J. Xavier, J. Quick, L. du Plessis, S. Dellicour, J. Thézé, R. D. O. Carvalho, G. Baele, C.-H. Wu, P. P. Silveira, M. B. Arruda, M. A. Pereira, G. C. Pereira, J. Lourenço, U. Obolski, L. Abade, T. I. Vasylyeva, M. Giovanetti, D. Yi, D. J. Weiss, G. R. W. Wint, F. M.  Shearer, S. Funk, B. Nikolay, V. Fonseca, T. E. R. Adelino, M. A. A. Oliveira, M. V. F. Silva, L. Sacchetto, P. O. Figueiredo, I. M. Rezende, E. M. Mello, R. F. C. Said, D. A. Santos, M. L. Ferraz, M. G. Brito, L. F. Santana, M. T. Menezes, R. M. Brindeiro, A. Tanuri, F. C. P. dos Santos, M. S. Cunha, J. S. Nogueira, I. M. Rocco, A. C. da Costa, S. C. V. Komninakis, V. Azevedo, A. O. Chieppe, E. S. M. Araujo, M. C. L. Mendonça, C. C. dos Santos, C. D. dos Santos, A. M. Mares-Guia, R. M. R. Nogueira, P. C. Sequeira, R.G. Abreu, M. H. O. Garcia, A. L. Abreu, O. Okumoto, E. G. Kroon, C. F. C. de Albuquerque, K.  Lewandowski, S. T. Pullan, M. Carroll, T. de Oliveira, E. C. Sabino, R. P. Souza, M. A. Suchard, P. Lemey, G. S. Trindade, B. P. Drumond, A. M. B. Filippis, N. J. Loman, S. Cauchemez, L. C. J. Alcantara, and O. G. Pybus 2018. Genomic and epidemiological monitoring of yellow fever virus transmission potential. Science 361:894-899.](https://https://science.sciencemag.org/content/361/6405/894.long)
+* [Bielejec, F., G. Baele, B. Vrancken, M. A. Suchard, A. Rambaut, and P. Lemey. 2016. SpreaD3: interactive visualisation of spatiotemporal history and trait evolutionary processes. Mol. Biol. Evol., 33: 2167–2169](https://academic.oup.com/mbe/article-lookup/doi/10.1093/molbev/msw082)
 
-* [Lemey, P., A. Rambaut, J. J. Welch, and M. A. Suchard. 2010. Phylogeography takes a relaxed random walk in continuous space and time. Molecular biology and evolution 27:1877-1885.](https://academic.oup.com/mbe/article-lookup/doi/10.1093/molbev/msq067)
+* [Dellicour, S., P. Bastide, P. Rocu, D. Fargette, O. J. Hardy OJ, M. A. Suchard, S. Guindon, and P. Lemey. 2024. How fast are viruses spreading in the wild? PLoS Biol., 22: e3002914](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3002914)
 
-* [Pybus, O. G., M. A. Suchard, P. Lemey, F. J. Bernardin, A. Rambaut, F. W. Crawford, R. R. Gray, N. Arinaminpathy, S. L. Stramer, M. P. Busch, and E. L. Delwart. 2012. Unifying the spatial epidemiology and molecular evolution of emerging epidemics. Proceedings of the National Academy of Sciences of the United States of America 109:15066-15071.](http://www.pnas.org/content/109/37/15066.short)
+* [Dellicour, S., F. Gámbaro, M. Jacquot, S. Lequime, G. Baele, M. Gilbert, O. G. Pybus, M. A. Suchard, and P. Lemey. 2025. Comparative performance of viral landscape phylogeography approaches. PNAS, 122: e2506743122](https://www.pnas.org/doi/10.1073/pnas.2506743122)
 
-* [Bielejec, F., G. Baele, B. Vrancken, M. A. Suchard, A. Rambaut and P. Lemey. 2016. SpreaD3: interactive visualisation of spatiotemporal history and trait evolutionary processes. Mol. Biol. Evol., 33(8): 2167–2169. doi: 10.1093/molbev/msw082](https://academic.oup.com/mbe/article-lookup/doi/10.1093/molbev/msw082)
+* [Dellicour, S., N. R. Faria, R. Rose, P. Lemey, and O. G. Pybus (2026). SERAPHIM 2.0: an extended toolbox for studying phylogenetically informed movements. Bioinformatics 42: btag093](https://academic.oup.com/bioinformatics/article/42/3/btag093/8496268)
 
-* [Nahata KD, Bielejec F, Monetta J, Dellicour S, Rambaut A, Suchard MA, Baele G, Lemey P.. 2022. SPREAD 4: online visualisation of pathogen phylogeographic reconstructions. Virus Evol., 26;8(2):veac088. doi: 10.1093/ve/veac088. eCollection 2022.](https://academic.oup.com/ve/article/8/2/veac088/6717755)
+* [Faria, N. R., M. U. G. Kraemer, S. C. Hill, J. Goes de Jesus,  R. S. Aguiar, F. C. M. Iani, J. Xavier, J. Quick, L. du Plessis, S. Dellicour, J. Thézé, R. D. O. Carvalho, G. Baele, C.-H. Wu, P. P. Silveira, M. B. Arruda, M. A. Pereira, G. C. Pereira, J. Lourenço, U. Obolski, L. Abade, T. I. Vasylyeva, M. Giovanetti, D. Yi, D. J. Weiss, G. R. W. Wint, F. M.  Shearer, S. Funk, B. Nikolay, V. Fonseca, T. E. R. Adelino, M. A. A. Oliveira, M. V. F. Silva, L. Sacchetto, P. O. Figueiredo, I. M. Rezende, E. M. Mello, R. F. C. Said, D. A. Santos, M. L. Ferraz, M. G. Brito, L. F. Santana, M. T. Menezes, R. M. Brindeiro, A. Tanuri, F. C. P. dos Santos, M. S. Cunha, J. S. Nogueira, I. M. Rocco, A. C. da Costa, S. C. V. Komninakis, V. Azevedo, A. O. Chieppe, E. S. M. Araujo, M. C. L. Mendonça, C. C. dos Santos, C. D. dos Santos, A. M. Mares-Guia, R. M. R. Nogueira, P. C. Sequeira, R.G. Abreu, M. H. O. Garcia, A. L. Abreu, O. Okumoto, E. G. Kroon, C. F. C. de Albuquerque, K.  Lewandowski, S. T. Pullan, M. Carroll, T. de Oliveira, E. C. Sabino, R. P. Souza, M. A. Suchard, P. Lemey, G. S. Trindade, B. P. Drumond, A. M. B. Filippis, N. J. Loman, S. Cauchemez, L. C. J. Alcantara, and O. G. Pybus. 2018. Genomic and epidemiological monitoring of yellow fever virus transmission potential. Science 361: 894-899](https://https://science.sciencemag.org/content/361/6405/894.long)
 
-* {% include links.html %}
+* [Lemey, P., A. Rambaut, J. J. Welch, and M. A. Suchard. 2010. Phylogeography takes a relaxed random walk in continuous space and time. Molecular biology and evolution  :1877-1885](https://academic.oup.com/mbe/article-lookup/doi/10.1093/molbev/msq067)
+
+* [Li, Y., N. Bollen, S. L. Hong, M. Brusselmans, F. Gámbaro, M. A. Suchard, A. Rambaut, P. Lemey, S. Dellicour, and G. Baele. 2024. spread.gl: visualising pathogen dispersal in a high-performance browser application. Virus Evol., 40(12): btae721](https://doi.org/10.1093/bioinformatics/btae721)
+
+* [Nahata, K.D., Bielejec, F., Monetta, J., Dellicour, S., Rambaut, A., Suchard, M.A., Baele, G., and Lemey, P. 2022. SPREAD 4: online visualisation of pathogen phylogeographic reconstructions. Virus Evol., 26: veac088](https://academic.oup.com/ve/article/8/2/veac088/6717755)
+
+* [Pybus, O. G., M. A. Suchard, P. Lemey, F. J. Bernardin, A. Rambaut, F. W. Crawford, R. R. Gray, N. Arinaminpathy, S. L. Stramer, M. P. Busch, and E. L. Delwart. 2012. Unifying the spatial epidemiology and molecular evolution of emerging epidemics. PNAS, 109: 15066-15071](http://www.pnas.org/content/109/37/15066.short)

@@ -174,31 +174,32 @@ Select `Demographic Model: Exponential Growth (Growth Rate)` --- note, you must 
 
 This shows the exponential growth line for the median growth rate and the 95% HPD intervals for this growth as a solid area. It is on a log scale so is a straight line. You can play with the axis settings using the `Setup...` button. The dotted vertical lines represent the 95% HPD for the date of the root of the tree. 
 
-{% include callout.html type="primary" content="The exponential.growthRate (\\( r \\)) provides an estimate of the epidemic growth of H1N1pdm 2009. Given that \\( N t = N_0 e^{-r t} \\) (with \\( N_0 \\) being the population size at present), the doubling time for \\( r = 21 \\) is about 0.03 years or 12 days. Interestingly, it has been shown that the basic reproductive ratio (\\( R_0 \\)) is related to the growth rate --- see [this page for details](/estimating_R0.html). However, the basic reproductive number is dependent not just on an estimate of (\\( r \\)), but also a good estimate of the generation time distribution, which reflects the time between successive infections in a chain of transmission. If we assume a generation time distribution that follows the gamma distribution, then \\( R_0 = (1 +  r / b) ^a \\), where \\( a \\) and \\( b \\) are the parameters of the gamma distribution (and \\( a = \mu^2 / \sigma^2 \\), \\( b = \mu / \sigma^2 \\)). " %} 
-
-{% include callout.html type="warning" content="Taking \\( \mu = 3 \\) days and \\( \sigma = 2 \\) days, what would be the mean estimate of \\( R_0 \\) for the H1N1pdm 2009 \\( R_0 \\)?<br /><br /><br />" %} 
+[//]: # ({% include callout.html type="primary" content="The exponential.growthRate &#40;\\&#40; r \\&#41;&#41; provides an estimate of the epidemic growth of H1N1pdm 2009. Given that \\&#40; N t = N_0 e^{-r t} \\&#41; &#40;with \\&#40; N_0 \\&#41; being the population size at present&#41;, the doubling time for \\&#40; r = 21 \\&#41; is about 0.03 years or 12 days. Interestingly, it has been shown that the basic reproductive ratio &#40;\\&#40; R_0 \\&#41;&#41; is related to the growth rate --- see [this page for details]&#40;/estimating_R0.html&#41;. However, the basic reproductive number is dependent not just on an estimate of &#40;\\&#40; r \\&#41;&#41;, but also a good estimate of the generation time distribution, which reflects the time between successive infections in a chain of transmission. If we assume a generation time distribution that follows the gamma distribution, then \\&#40; R_0 = &#40;1 +  r / b&#41; ^a \\&#41;, where \\&#40; a \\&#41; and \\&#40; b \\&#41; are the parameters of the gamma distribution &#40;and \\&#40; a = \mu^2 / \sigma^2 \\&#41;, \\&#40; b = \mu / \sigma^2 \\&#41;&#41;. " %} )
+[//]: # ({% include callout.html type="warning" content="Taking \\&#40; \mu = 3 \\&#41; days and \\&#40; \sigma = 2 \\&#41; days, what would be the mean estimate of \\&#40; R_0 \\&#41; for the H1N1pdm 2009 \\&#40; R_0 \\&#41;?<br /><br /><br />" %} )
 
 ### Summarizing the trees
 
 We have seen how we can diagnose our MCMC run using Tracer and produce estimates of the marginal posterior distributions of parameters of our model. Next we can use the [TreeAnnotator](treeannotator) tool that is provided as part of the BEAST package to summarize the information contained within our sampled trees.
 
-{% include icon-callout.html file='icons/utility-icon.png' content='Run TreeAnnotator by double clicking on the icon.' %}
+{% include icon-callout.html file='icons/utility-icon.png' content='Run TreeAnnotator by double-clicking on the icon.' %}
 
 TreeAnnotator takes a single 'target' tree and annotates it with the summarized information from the entire sample of trees. The summarized information includes the average node ages (along with the HPD intervals), the posterior support and the average rate of evolution on each branch (for relaxed clock models where this can vary). The program calculates these values for each node or clade observed in the specified 'target' tree.
 
-Use a `Burnin (as states):` of <samp>1,000,000</samp>. This is 10% of the chain and we confirmed that this was adequate in Tracer, above. Use the defaults for the rest of the options --- `Posterior probability limit: 0`, `Target tree type: Maximum clade credibility tree`, and `Node heights: Median`.
+Use a `Burnin (as states):` of <samp>1,000,000</samp>. This is 10% of the chain and we confirmed that this was adequate in Tracer, above. Use the defaults for the rest of the options --- `Posterior probability limit: 0`, `Target tree type: Highest independent posterior subtree reconstruction (HIPSTR)`, and `Node heights: Mean heights`.
 
 Use the `Choose File...` button to select an input trees file, <samp>H1N1pdm_2009.trees</samp>.
  
 {% include tip.html content='In most of the BEAST package, if there is a button to select a file, you can also simply drag the file into this area.' %}
 
-Select a name for the output tree file (e.g., <samp>H1N1pdm_2009.MCC.tre</samp>).
+Select a name for the output tree file (e.g., <samp>H1N1pdm_2009.HIPSTR.tre</samp>).
 
 Once you have selected all the options, above, press the `Run` button. TreeAnnotator will analyse the input tree file and write the summary tree to the file you specified. This tree is in standard NEXUS tree file format so may be loaded into any tree drawing package that supports this. However, it also contains additional information that can only be displayed using the [FigTree](figtree) program.
 
 ### Viewing the annotated tree
 
 {% include icon-callout.html file='icons/figtree-icon.png' content='<a href="figtree">FigTree</a> is a user-friendly, graphical program for viewing trees and the associated information provided by BEAST. Double-click on the FigTree icon to run it.' %}
+
+{% include icon-callout.html file='icons/peartree.png' content='[PearTree](https://beast.community/peartree) is modern replacement for FigTree that is specifically designed for BEAST. The application can be run directly in the browser at [https://peartree.live](https://peartree.live) or desktop applications for Mac, Windows & Linux can be [downloaded from here](https://github.com/artic-network/peartree/releases/latest.' %}
 
 Run FigTree now and select the `Open...` command from the `File` menu. Select the tree file you created using TreeAnnotator in the previous section. The tree will be displayed in the FigTree window. On the left hand side of the window are the options and settings which control how the tree is displayed. In this case we want to display the posterior probabilities of each of the clades present in the tree and estimates of the age of each node. In order to do this you need to change some of the settings.
 

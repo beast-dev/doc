@@ -1,24 +1,20 @@
 ---
-title: Identifying convergence problems using Tracer
+title: Identifying convergence problems using (Tree)Tracer
 keywords: tracer, tutorial
-last_updated: April 12, 2018
+last_updated: September 8, 2026
 tags: [how-to]
-summary: "Convergence diagnostics using Tracer"
+summary: "Convergence diagnostics using (Tree)Tracer"
 sidebar: beast_sidebar
 permalink: tracer_convergence.html
 folder: beast
 ---
 
+{% capture root_url %}{{ site.tutorials_root_url }}/howtos/{% endcapture %}
+
 ## Identifying convergence problems using Tracer
 
 In a [previous tutorial](analysing_beast_output), analysing the output of a standard BEAST analysis using Tracer 1.7 was discussed.
 Here, this tutorial is extended towards analysing multiple independent runs (using the same combination of models), using different starting seeds (which leads to different random draws for all parameters involved to act as the initial estimates), in Tracer 1.7.
-
-Note also that various tree metrics are available through BEAST, in a stand-alone program called TopologyTracer, which takes a .trees file and computes tree metrics for each tree.
-TopologyTracer will generate an output .log file, which can then be loaded into Tracer 1.7.
-
-AWTY (Nylander et al., 2007) and its R counterpart RWTY (Warren et al., 2017) provide visual aids to diagnose phylogenetic MCMC convergence, focusing on convergence of the tree topology by comparing different replicates of an analysis.
-As such, these tools are considered to be complementary to Tracer's functionality.
 
 
 ### Data set information
@@ -30,7 +26,7 @@ Comparison of marginal distributions and/or traces from multiple replicate chain
 
 ### Loading output files into Tracer
 
-We start by loading the output .log files of both replicates of the same BEAST XML into Tracer 1.7.
+We start by loading the output **.log** files of both replicates of the same BEAST XML into Tracer 1.7.
 To load the log file(s), select the Open option from the File menu or drag and drop the log file into the Tracer window.
 The files will load and you will be presented with a window similar to the one below.
 
@@ -85,17 +81,100 @@ For example, a transition kernel that occasionally proposes a large jump across 
 In order to identify for which parameters this would be useful, careful inspection of the different parameter traces may be useful (to check which parameters clearly differ in their posterior estimates or if one or more parameters differ between replicate analyses).
 
 
-### Citing Tracer
+## Identifying convergence problems using TreeTracer
 
-The recommended citation for this program is:
+<div class="alert alert-success" role="alert"><i class="fa fa-download fa-lg"></i> All the files needed for the remaining part of this tutorial
+<a href="{{ root_url }}files/HIVLongRuns.zip"> can be downloaded from here</a>. 
+If you download this zipped folder, there is no need to download other files/folders linked further in the tutorial.
+</div>
+
+### Data set information
+
+We here take a look at the BEAST output of a 2020 phylogeographic study of the spread of HIV-1 subtype B in the USA (Hong et al., 2020). We focus on a data set consisting of 500 sequences that was constructed with the aim of maximizing phylogenetic diversity. The output of the original analysis consists of 1000 posterior sample trees, resulting from concatenating and downsampling two analysis replicates (i.e., the same BEAST XML was run twice, each time with a different starting seed).
+
+### What the output looks like in Tracer
+
+We start by loading the output **.log** files of both replicates (i.e. files `HIV_USA_replicate_1.log` and `HIV_USA_replicate_2.log`) of the same BEAST XML into Tracer. Inspecting the `Trace` panel seems to indicate that both replicates have converged to the same posterior: 
+
+{% include image.html file="tracer-convergence1.png" prefix="/tutorials/howtos/" %}<br />
+
+Inspecting the `Marginal Density` panel does point to a somewhat different posterior region being reached by both replicates. However, if you were to look at the ESS values for the combined traces, you would see that the combined ESS values are higher than for the individual replicates. Hence, when it comes to inspecting the continuous parameters in Tracer, we are likely to conclude that our two replicate analyses have converged to the same posterior.
+
+{% include image.html file="tracer-convergence2.png" prefix="/tutorials/howtos/" %}<br />
+
+### Loading output files into TreeTracer
+
+We continue with loading the output **.trees** files of both replicates (i.e. files `HIV_USA_replicate_1.trees` and `HIV_USA_replicate_2.trees`) of the same BEAST XML into TreeTracer. Note that far fewer samples were kept in these files compared to the .log files, as .trees files can quickly take up a lot of storage space. Given that previous publications (Hong et al., 2020; Brusselmans et al., 2024) mention that the burn-in was already discarded from the posterior sample trees files, we start our assessment in TreeTracer without any burn-in, and click the `Computer RF distances` and `Compute MDS` buttons one after the other:
+
+{% include image.html file="treetracer-convergence1.png" prefix="/tutorials/howtos/" %}<br />
+
+Switching over to the `Between-run Analysis panel` reveals two distinct point clouds corresponding to our two .trees files in the 3D visualisation but also in two out of the three 2D projections. The point cloud of replicate 1 (in blue) seems to have a tail, warranting further inspection:
+
+{% include image.html file="treetracer-convergence2.png" prefix="/tutorials/howtos/" %}<br />
+
+In the `Within-run Analysis` panel, we immediately see a rather lengthy burn-in present in the sampled trees (the white - very light blue points):
+
+{% include image.html file="treetracer-convergence3.png" prefix="/tutorials/howtos/" %}<br />
+
+Switching to the second replicate in the same panel, we also see a burn-in still present among the sampled trees:
+
+{% include image.html file="treetracer-convergence4.png" prefix="/tutorials/howtos/" %}<br />
+
+This is confirmed by the Fréchet correlation ESS values (Magee et al., 2024) of the individual replicates and the combined samples. Note how the trace plot of the RF distance to the last sampled tree for the second replicate is showing a downward trend:
+
+{% include image.html file="treetracer-convergence5.png" prefix="/tutorials/howtos/" %}<br />
+
+Note that these are the same ESS values as in Brusselmans et al. (2024).
+
+### Increasing the burn-in
+
+Given that we saw clear signs of (phylogenetic) burn-in still being present in both .trees files, we can go back to the `Compute Distances` panel and provide a burn-in for each analysis replicate:
+
+{% include image.html file="treetracer-convergence6.png" prefix="/tutorials/howtos/" %}<br />
+
+After computing the RF distances and the MDS again, the `Between-run Analysis` panel looks somewhat better:
+
+{% include image.html file="treetracer-convergence7.png" prefix="/tutorials/howtos/" %}<br />
+
+In the `Within-run Analysis` panel, the first analysis replicate does however still show signs of not all burn-in having been removed:
+
+{% include image.html file="treetracer-convergence8.png" prefix="/tutorials/howtos/" %}<br />
+
+and the same holds for the second analysis replicate:
+
+{% include image.html file="treetracer-convergence9.png" prefix="/tutorials/howtos/" %}<br />
+
+However, increasing the burn-in for both analysis replicates barely increases their Fréchet correlation ESS, and even decreases the Fréchet correlation ESS of the combined sample. This shows (i) that many more samples need to be collected from the posterior and (ii) that the analyses need to be run for longer so as to increase the possibility that they will end up converging to the same posterior, or (iii) a modified analysis with different / additional (tree) transition kernels needs to be run so that different analysis replicates converge to the same posterior.
+
+{% include image.html file="treetracer-convergence10.png" prefix="/tutorials/howtos/" %}<br />
+
+### Conclusion
+
+Many phylogenetic and phylodynamic analyses assess convergence and mixing solely on the sampled continuous parameters and densities. This is clearly insufficient and should be accompanied by inspection of the sampled posterior phylogenies, and ideally a sufficiently high (>500; Magee et al., 2024) Fréchet correlation tree ESS. While there are many different phylogenetic distances metrics than the Robinson-Foulds (RF) metric, it serves at the very least as a good starting point to look for (and potentially remove) rogue taxa in your data set (Gao et al., 2026)
+
+## Citing Tracer and TreeTracer
+
+The recommended citation for Tracer is:
 
 Rambaut A, Drummond AJ, Xie D, Baele G and Suchard MA (2018) Posterior summarisation in Bayesian phylogenetics using Tracer 1.7. *Systematic Biology*. **syy032**.
 [doi:10.1093/sysbio/syy032](https://doi.org/10.1093/sysbio/syy032)
+
+The recommended citation for TreeTracer is:
+
+Hong SL, Brusselmans M, Klaps J, Carvalho LM, Magee AF, Suchard MA, Rambaut A and Baele G (2026) Tree convergence and mixing in Bayesian phylogenetics using TreeTracer. *(in preparation)*.
 
 ## References
 
 Nylander, J. A. A., Wilgenbusch, J. C., Warren D. L., Swofford, D. L. (2007) AWTY (Are We There Yet?): a system for graphical exploration of MCMC convergence in Bayesian phylogenetics. Bioinformatics 24(4):581-583.
 
 Warren, D. L, Geneva, A. J., Lanfear, R. (2017) RWTY (R We There Yet): an R package for examining convergence of Bayesian phylogenetic analyses. Mol. Biol. Evol. 34(4):1016-1020.
+
+Hong, S. L., Dellicour, S., Vrancken, B., Suchard, M. A., Pyne, M. T., Hillyard, D. R., Lemey, P., Baele, G. (2020) In search of covariates of HIV-1 subtype B spread in the United States - A cautionary tale of large-scale Bayesian phylogeography. Viruses 12(2), 182.
+
+Magee, A., Karcher, M., Matsen IV, F. A., and Minin, V. (2024) How trustworthy is your tree? Bayesian phylogenetic effective sample size through the lens of Monte Carlo error. Bayesian Analysis, 19(2), 565-593.
+
+Brusselmans, M., Carvalho, L. M., Hong, S. L., Gao, J., Matsen IV, F. A., Rambaut, A., Lemey, P., Suchard, M. A., Dudas, G., and Baele, G. (2024) On the importance of assessing topological convergence in Bayesian phylogenetic inference. Virus Evol. 10(1): veae081.
+
+Gao, J., Brusselmans, M., Carvalho, L. M., Suchard, M. A., Baele, G., and Matsen IV, F. A. (2026) Biological causes and impacts of rugged tree landscapes in phylodynamic inference. Proc. Natl. Acad. Sci. USA, 123(2), e2510938123.
 
 {% include links.html %}

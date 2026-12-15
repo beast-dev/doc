@@ -16,9 +16,11 @@ BEAST has been developed in [Java](https://go.java/), which allows the same code
 
 ## Latest Version
 
-{% include icon-callout.html file='icons/beastx-icon.png' content='The latest version is <a href="https://github.com/beast-dev/beast-mcmc/releases/latest/">{{ site.beast_version }}</a><br/>Please report any bugs or issues to <a href="https://github.com/beast-dev/beast-mcmc/issues">the BEAST GitHub issue list</a>' %}
+{% include icon-callout.html file='icons/beastx-icon.png' content='The latest version is <a href="https://github.com/beast-dev/beast-mcmc/releases/">BEAST X vv{{ site.beast_version }}</a>' %}
 
 The latest version of BEAST can always be found here: [https://github.com/beast-dev/beast-mcmc/releases/latest/](https://github.com/beast-dev/beast-mcmc/releases/latest/)
+
+Please report bugs or issues to <a href="https://github.com/beast-dev/beast-mcmc/issues">the BEAST GitHub issue list</a>
 
 ### On Mac
 
